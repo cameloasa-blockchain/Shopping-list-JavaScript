@@ -7,29 +7,66 @@ and it also loads any existing shopping list items from local storage.
 const form = document.querySelector('form');
 const input = document.querySelector('#item-input');
 const groceryList = document.querySelector('.items');
+const clearButton = document.querySelector('#clear');
 
 function initializeApp() {}
 
 function handleAddGrocery(e){
     e.preventDefault();
-    //console.log(e);
-    
     const grocery = input.value;
-
-    // Check if the input is not empty
-    // man kan skriva också som if(grocery) pga att en tom sträng är falsy
+    
+    // if(grocery){}
     if(grocery.length > 0){
-        // skapa ett li element
+        // Skapa ett li element
         const li = document.createElement('li');
-        //lägg till texten i texruta i li elementet
+        // Lägg till texten ifrån textrutan i li elementet
         li.textContent = grocery;
-        // placere li elelemten in i ul elementet (groceryList)
+
+        // Skapa en knapp och lägga den som ett barn till li element...
+        const deleteButton = document.createElement('button');
+        deleteButton.classList.add('btn-delete');
+
+        // Skapa en ikon och placera den i knappen som ett barn
+        const icon = document.createElement('ion-icon');
+        // Sätt attributet name till värdet trash-bin-outline
+        // allt enligt dokumentationen för ionicons...
+        icon.setAttribute('name','trash-bin-outline')
+
+        // Lägg till ikonen till knappen
+        deleteButton.appendChild(icon);
+
+        // Lägg till knappen till li elementet...
+        li.appendChild(deleteButton);
+        // Placera li elementet i groceryList(ul)
         groceryList.appendChild(li);
-        // rensa inputfältet
+        // Töm input elementet
         input.value = '';
     }
 }
 
+function handleClearGroceryList(e){
+    e.preventDefault();
+    //groceryList.innerHTML = ''; -- Detta är en snabb lösning men inte den bästa.
+    // Ta bort alla barn från groceryList using a while loop
+    while(groceryList.firstChild){
+        groceryList.removeChild(groceryList.firstChild);
+    }
+}
+
+function handleGroceryItem(e){
+    //console.log(e);
+    //console.log(e.target.parentElement);
+
+    //if(e.target.parentElement.classList.contains('btn-delete')){
+    if(e.target.parentElement.classList.contains('btn-delete')){
+        console.log('Delete button clicked');
+        e.target.parentElement.parentElement.remove();
+    }
+}
+
+
 //kopla händelse till functioanlitet
 document.addEventListener('DOMContentLoaded',initializeApp);
 form.addEventListener('submit', handleAddGrocery);
+clearButton.addEventListener('click', handleClearGroceryList);
+groceryList.addEventListener('click', handleGroceryItem);
